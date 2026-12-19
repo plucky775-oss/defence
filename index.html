@@ -1,0 +1,425 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KEPCO 수비대 ⚡ 해오름시</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background-color:#081427;background-image:radial-gradient(ellipse at 50% 25%,#153c64aa,transparent 70%),radial-gradient(#26426188 1px,transparent 1px);background-size:auto,22px 22px;color:#f6fbff;font:700 16px/1.35 'Pretendard','Noto Sans CJK KR','Malgun Gothic',sans-serif;display:grid;place-items:center;word-break:keep-all}
+main{width:min(96vw,1280px,135svh);padding:1.4svh 0 1.7svh;container-type:inline-size}
+header,nav,.line,.status,.btn,.deck,.card,.name,.stack,.tools{display:flex;align-items:center}header,.line,.tools{justify-content:space-between}
+header{margin-bottom:1.3cqw}h1{font-size:2.9cqw;font-weight:1000;letter-spacing:-.1cqw;line-height:1;margin:0 .8cqw;transform:skew(-7deg);text-shadow:0 .28cqw #1a4783,0 .48cqw #050b19}h1 b{color:#ffdf4d;text-shadow:0 .28cqw #a95315,0 .48cqw #050b19}h1 i{font:1000 1.17em/.9 Arial,sans-serif;letter-spacing:-.13cqw}
+.logo{width:4.2cqw;height:4.3cqw;filter:drop-shadow(0 .35cqw #051022)}nav{gap:.7cqw}svg{display:block}button{font:inherit;color:inherit;background:#192e4d;cursor:pointer;border:2px solid #355376;border-radius:.8cqw;box-shadow:0 .28cqw #050e1c,inset 0 -.27cqw #112039;transition:filter .15s,transform .15s;touch-action:manipulation}button:not(:disabled):hover{filter:brightness(1.23);transform:translateY(-1px)}button:active:not(:disabled){transform:translateY(2px)}button:focus-visible{outline:3px solid #ffdb4f}button:disabled{cursor:default}
+nav button{display:grid;place-items:center;font:900 1.55cqw Arial;width:3.8cqw;height:3.6cqw;padding:0}nav svg{width:1.85cqw;height:1.85cqw}
+#frame{position:relative;border-radius:1.35cqw;overflow:hidden;box-shadow:0 0 0 .32cqw #081326,0 0 0 .48cqw #2a4969,0 1cqw 2cqw #030d2455}
+canvas{width:100%;display:block;image-rendering:pixelated}
+.status{position:absolute;left:1.2%;top:2.4%;gap:.65cqw;font-size:1.5cqw;right:1.2%;pointer-events:none}
+.stat{display:flex;gap:.56cqw;align-items:center;background:#0a1a33f2;border:solid .19cqw #071729;box-shadow:inset 0 .16cqw #345070,0 .22cqw #07172988;height:3.85cqw;padding:0 1.1cqw;border-radius:.8cqw;white-space:nowrap}
+.stat svg{width:2cqw;height:2cqw}.stat b{font:bold 1.75cqw Arial}.stat small{color:#a6bfd9;font-size:1.2cqw}.stat em{font-style:normal;color:#ffe364}.right{margin-left:auto}
+.lane{position:absolute;left:0;right:0;height:24%;cursor:pointer}
+.use,.gun{position:absolute;top:50%;transform:translateY(-50%);border:solid .21cqw #0a1930;background:#0e213d;padding:.65cqw .9cqw;box-shadow:0 .25cqw #08142ac9,inset 0 .16cqw #3f5676;}
+.use{left:1.2%;width:12.9%;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:.45cqw;min-height:8.2cqw}.use:not(:disabled):hover,.gun:not(:disabled):hover,.use:active:not(:disabled),.gun:active:not(:disabled){transform:translateY(-50%);filter:brightness(1.25)}
+.gun{right:.9%;top:54%;font-size:1.2cqw;padding:.5cqw .6cqw;color:#ecf6ff}
+.use span{font-size:1.38cqw;color:#e4f3ff;display:flex;align-items:center;gap:.6cqw}
+.use b{background:#335173;color:#d2e7ff;font:bold 1.2cqw Arial;padding:.19cqw .36cqw;border-radius:.3cqw}
+.use strong{font:bold 2cqw Arial;display:flex;align-items:center;gap:.48cqw;color:#ffe157}
+.use small{font-size:1.1cqw;color:#a5c9e9}.use svg{height:1.7cqw}.use.active{border-color:#ffdc4f;background:#352c23}.use.active b{background:#ffdb54;color:#173557}
+#notice{position:absolute;left:50%;top:15%;transform:translate(-50%,-50%);background:#061831e8;border-radius:5px;padding:.5cqw 1cqw;font-size:1.36cqw;white-space:nowrap;color:#fff;pointer-events:none}#notice:empty{display:none}
+.line{margin:1.65cqw .2cqw 1.05cqw;color:#adc7e6;font-size:1.26cqw;gap:1cqw}
+.line b{color:#fff;font-size:1.4cqw}#tip{flex:1}.line button{padding:.35cqw .85cqw;border:0;color:#c7daf0;border-radius:.45cqw}
+.deck{gap:.9cqw}.card,.start{height:8.65cqw;border-radius:1cqw}
+.card{position:relative;background:linear-gradient(#203e61,#142b49);border:.18cqw solid #35577c;padding:.75cqw .85cqw;gap:.85cqw;text-align:left;flex:1}
+.card svg{width:5.4cqw;height:5.4cqw;flex:none;filter:drop-shadow(0 .3cqw #07142b)}.card strong{display:block;font-size:1.58cqw;margin-bottom:.55cqw;white-space:nowrap}.card span{font-size:1.22cqw;color:#ffdd60;white-space:nowrap}.card.on{border-color:#3cd5ba;background:linear-gradient(#164452,#112f41)}.card.on span{color:#5af4ce}
+.grid{width:23%;border-radius:1cqw;padding:1cqw 1.25cqw;display:grid;gap:.8cqw;background:#10223c;border:.18cqw solid #2d4b6c;height:8.65cqw;align-content:center}.grid .tools{font-size:1.45cqw}.grid strong{color:#ffdc59;font:bold 2.2cqw Arial}.sources{display:flex;justify-content:space-between;font-size:1.21cqw}.sources b{color:#ff9061}.sources b:nth-child(2){color:#6bc9ff}.sources b:nth-child(3){color:#bca3ff}
+.start,.primary{font-weight:1000;font-size:1.92cqw;border-color:#ffe679;background:linear-gradient(#ffe772,#ffc02d);box-shadow:inset 0 -.46cqw #db861b,0 .32cqw #040b16;color:#142341}.start{width:21%;display:flex;align-items:center;justify-content:center;gap:.75cqw}.start svg{width:1.8cqw;height:2cqw}.start.run{background:#193553;border-color:#345777;box-shadow:inset 0 -.35cqw #112440;color:#b6dbff;font-size:1.5cqw}
+#meter{position:absolute;left:50%;top:15%;transform:translate(-50%,-50%);font-size:1.38cqw;padding:.48cqw 1.1cqw;border-radius:.6cqw;border:.13cqw solid #ff8a80;background:#101935;box-shadow:0 3px #152540}#meter b{color:#ffd951;margin-left:.9cqw}
+dialog{color:#f5faff;background:#10243f;border:2px solid #42638a;border-radius:18px;padding:24px;width:min(490px,94vw);max-height:91svh;box-shadow:0 16px 80px #0009}
+dialog::backdrop{background:#030914bd}dialog h2{margin:0;font-size:23px}dialog p{font-size:15px;color:#bed2ea;line-height:1.68}dialog b{color:#ffe060}dialog button{font-size:16px;border-radius:9px;padding:12px 14px;margin-top:9px;width:100%}dialog .close{width:38px;margin:0;padding:4px;font-size:20px}dialog .primary{font-size:17px}dialog button:disabled{opacity:.55}dialog .choice{display:flex;justify-content:space-between}#intro{max-height:19vh;object-fit:contain}dialog h3{font-size:16px;margin:16px 0 5px;color:#43e7c4}
+@media(max-aspect-ratio:1/1){
+body{align-items:start}main{width:96vw;padding:4vw 0}header{margin-bottom:3cqw}h1{font-size:5cqw}.logo{width:7cqw;height:8cqw}nav{gap:1.5cqw}nav button{width:8cqw;height:8cqw;font-size:3.4cqw;border-radius:1.8cqw}nav svg{width:4cqw;height:4cqw}
+#frame{border-radius:2cqw}#field{height:84cqw;image-rendering:pixelated}.status{font-size:2.2cqw;gap:.65cqw}.stat{height:6.7cqw;border-radius:1.3cqw;gap:.65cqw;padding:0 1cqw}.stat b{font-size:2.65cqw}.stat svg{width:3cqw;height:3cqw}.stat small{font-size:2.2cqw}.use{width:19%;padding:.8cqw;min-height:14cqw;gap:1cqw}.use span{font-size:2.35cqw}.use b{font-size:2.1cqw}.use strong{font-size:3.2cqw}.use svg{height:3cqw}.use small{font-size:2cqw}.gun{top:85%;font-size:2.15cqw;right:2%;padding:0 .65cqw}
+.line{font-size:2.75cqw;margin:3.2cqw 0 2.2cqw;flex-wrap:wrap}.line button{padding:1cqw 2cqw}.line b{font-size:2.8cqw}#tip{flex-basis:100%}#notice,#meter{font-size:2.45cqw}#meter{top:17%}#notice{top:17%}.use{width:18.7%}
+.deck{flex-wrap:wrap;gap:1.5cqw}.grid{width:100%;height:10cqw;display:flex;align-items:center;gap:4cqw;padding:0 3cqw}.grid .tools{font-size:3.2cqw;gap:2cqw}.grid strong{font-size:4.4cqw}.sources{flex:1;font-size:2.9cqw}.card{height:18cqw;gap:1cqw;padding:1cqw;border-width:1.5px;border-radius:2cqw}.card svg{width:10cqw;height:10cqw}.card strong{font-size:3.1cqw}.card span{font-size:2.6cqw}.start{width:100%;height:14cqw;font-size:4.6cqw;border-radius:2cqw}.start.run{font-size:3.8cqw}.start svg{width:4cqw;height:4cqw}
+}
+</style></head><body>
+<main>
+<header><div class="name"><svg class="logo" viewBox="0 0 44 48"><path d="M2 2H42V29L36 38L22 46L8 38L2 29Z" fill="#1878eb" stroke="#9cecff" stroke-width="3"/><path d="M22 5H39V28L34 36L22 43Z" fill="#124db2"/><path d="M20 7H32L23 19H34L14 39L19 25H10Z" fill="#ffe145" stroke="#0c2457" stroke-width="2"/></svg><h1><i>KEPCO</i> <b>수비대</b></h1></div>
+<nav><button id="guide" aria-label="게임 방법" title="게임 방법">?</button><button id="sound" title="소리" aria-label="소리"></button><button id="speed" title="게임 속도">1×</button><button id="pause" title="일시정지" aria-label="일시정지"></button></nav></header>
+<div id="frame">
+<canvas id="field" width="480" height="240" aria-label="세 구역에서 걸어오는 빌런과 방어포"></canvas>
+<div class="status" id="hud"></div><div id="lanes"></div><div id="meter" hidden></div><div id="notice" role="status"></div>
+</div>
+<div class="line"><span id="tip"></span><button id="repair">도시 수리</button><button id="boss">보스전 연습</button></div>
+<div class="deck">
+<div class="grid"><div class="tools">중앙 발전량 <strong>12</strong></div><div class="sources"><b>화력 4</b><b>수력 3</b><b>원자력 5</b></div></div>
+<button class="card" id="s0"></button><button class="card" id="s1"></button><button class="card" id="s2"></button>
+<button class="start" id="go"></button></div></main>
+<dialog id="pop"></dialog>
+<script>
+const artwork=["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 104\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(55 61) rotate(0) scale(1)\"><path d=\"M-47 32 H48\" fill=\"none\" stroke=\"#102744\" stroke-width=\"5\"/><circle cx=\"19\" cy=\"-23\" r=\"19\" fill=\"#ffd54c\" stroke=\"#102744\" stroke-width=\"3\"/><path d=\"M0 10V31M-16 31H16\" fill=\"none\" stroke=\"#102744\" stroke-width=\"6\"/><path d=\"M-28 -18 H42 L28 18 H-42Z\" fill=\"#3672cf\" stroke=\"#102744\" stroke-width=\"4\"/><path d=\"M-32 0H32M-6 -15L-18 15M17 -15L5 15\" fill=\"none\" stroke=\"#f6fcff\" stroke-width=\"2\"/></g></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 104\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(55 61) rotate(0) scale(1)\"><path d=\"M-47 32 H48\" fill=\"none\" stroke=\"#102744\" stroke-width=\"5\"/><path d=\"M-4 32 L-2 -10 H3 L5 32Z\" fill=\"#f6fcff\" stroke=\"#102744\" stroke-width=\"4\"/><g transform=\"translate(0 -10) rotate(16) scale(1)\"><path d=\"M0 0 L-6 -17 L-1 -41 L5 -15Z\" fill=\"#43e7c4\" stroke=\"#102744\" stroke-width=\"3\"/></g><g transform=\"translate(0 -10) rotate(136) scale(1)\"><path d=\"M0 0 L-6 -17 L-1 -41 L5 -15Z\" fill=\"#43e7c4\" stroke=\"#102744\" stroke-width=\"3\"/></g><g transform=\"translate(0 -10) rotate(256) scale(1)\"><path d=\"M0 0 L-6 -17 L-1 -41 L5 -15Z\" fill=\"#43e7c4\" stroke=\"#102744\" stroke-width=\"3\"/></g><circle cx=\"0\" cy=\"-10\" r=\"7\" fill=\"#f6fcff\" stroke=\"#102744\" stroke-width=\"3\"/></g></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 104\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(55 61) rotate(0) scale(1)\"><path d=\"M-47 32 H48\" fill=\"none\" stroke=\"#102744\" stroke-width=\"5\"/><rect x=\"-38\" y=\"-30\" width=\"76\" height=\"61\" rx=\"8\" fill=\"#a2eedb\" stroke=\"#102744\" stroke-width=\"4\"/><rect x=\"-28\" y=\"-18\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#102744\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"-28\" y=\"-5\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#102744\" stroke=\"none\" stroke-width=\"3\"/><rect x=\"-28\" y=\"8\" width=\"32\" height=\"7\" rx=\"3\" fill=\"#102744\" stroke=\"none\" stroke-width=\"3\"/><circle cx=\"22\" cy=\"0\" r=\"21\" fill=\"#15b191\" stroke=\"#102744\" stroke-width=\"4\"/><text x=\"22\" y=\"7\" fill=\"#f6fcff\" font-size=\"18\" text-anchor=\"middle\" font-weight=\"700\">H₂</text></g></svg>"];
+'use strict'
+const $=id=>document.getElementById(id),cv=$('field'),ctx=cv.getContext('2d'),pop=$('pop')
+const areas=['주택가','상점가','산업단지'],guns=['화염포','물대포','집중포'],sources=['태양광','풍력','연료전지'],cost=[2,2,4],mob=['깜빡이','문열곰','펑펑쿨러','데이터센터'],capacity=[24,84,30,280],duration=[16,24,12,30],drain=[1,3,2,5],gap=[4,10,7,30]
+const waves=[[[0,4],[2,2],[1,1]],[[0,5],[2,2],[0,2]],[[1,1],[0,5],[2,3]],[[2,3],[1,2],[0,5]],[[1,2],[2,3],[0,5]],[[0,3],[2,2],[3,1]]]
+const forecasts=[[[0,0,1],[6,1,1],[11,2,1]],[[0,0,0]],[[0,1,2]],[[0,3,2]],[[0,3,0]],[[0,3,0],[9,3,2]]]
+const skies=['맑음','흐림','비','밤'],winds=['무풍','약풍','강풍'],abc='ABC'
+let state,step,shots,pops,celebrate,realTime=0,prev=0,rate=1,soundOn=true,ac,announcement=0,W=480,compact=false
+function fresh(practice=false){
+ state={wave:practice?5:0,life:10,cash:practice?1:2,installed:practice?[0,1,2]:[0,-1,-1],order:[0,1,2],prio:practice?2:-1,practice,kills:0}
+ prepare()
+}
+function prepare(){
+ Object.assign(state,{mode:'ready',t:0,wait:0,units:[[],[],[]],fixed:false,checkpoint:null})
+ shots=[];pops=[];step=0;celebrate=0;spawn();sync();notice('')
+}
+function spawn(){
+ waves[state.wave].forEach(([k,n],i)=>{
+ if(state.t%gap[k]===0&&state.t/gap[k]<n)state.units[i].push({k,lane:i,q:0,pos:0,move:0,hit:0,seed:i*3.4+state.t})
+ })
+}
+function weather(){return forecasts[state.wave].filter(f=>f[0]<=state.t).at(-1)}
+function local(j){let [,a,b]=weather();return [[4,2,1,0][a],[0,1,4][b],3,0][j<0?3:j]}
+function base(i){return state.prio===-1?4:state.prio===i?6:3}
+function leak(i){const u=state.units[i][0];return u&&u.pos>=.5-1e-7?drain[u.k]:0}
+function power(i){return Math.max(0,base(i)+local(state.installed[i])-leak(i))}
+function sound(f=540,d=.09,type='sine',vol=.028,end=f){
+ if(!soundOn||!ac)return
+ const osc=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;osc.type=type;osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(end,t+d);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.0001,t+d);osc.connect(v);v.connect(ac.destination);osc.start();osc.stop(t+d)
+}
+function wake(){try{ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume()}catch{}}
+document.addEventListener('pointerdown',wake,{once:true})
+function start(){
+ if(state.mode!=='ready')return
+ state.checkpoint=JSON.stringify(state);state.mode='run';state.wait=0;step=0
+ beginTick();sync();sound(350,.25,'square',.022,770);notice(state.wave===5?'보스 출현 · 데이터센터':'웨이브 '+(1+state.wave)+' 시작')
+}
+function beginTick(){
+ shots=[];for(let i=0;i<3;i++){
+ const k=state.order[i],p=power(i),a=state.units[i]
+ a.forEach((u,j)=>{u.move=(k===1&&j===0&&p>0?.75:1)/duration[u.k]
+ if(p>0&&(j===0||j===1&&k===0))shots.push({u,i,k,amount:p*(j===1?.5:k===2?1.5:1)})})
+ }
+}
+function finishTick(){
+ const s=state
+ let before=weather()
+ for(const {u,amount} of shots){u.q+=amount;u.last=amount;u.hit=.18}
+ s.units=s.units.map((a,i)=>a.filter(u=>{
+  u.pos+=u.move
+  if(u.q>=capacity[u.k]){
+   s.kills++;burst(u);sound(u.k===3?170:380,.32,'triangle',.11,36);return false
+  }
+  if(u.pos>=1-1e-7){s.life=Math.max(0,s.life-[1,2,2,10][u.k]);notice(u.k===3?'데이터센터가 변전소에 도착했습니다':'변전소 피해  −'+[1,2,2][u.k]);sound(165,.42,'sawtooth',.06,52);return false}
+  return true
+ }))
+ s.t++;s.wait=Math.max(0,s.wait-1);shots=[]
+ if(s.life===0){s.mode='lost';done();return}
+ spawn()
+ if(s.units.every(a=>!a.length)&&waves[s.wave].every(([k,n])=>s.t>=(n-1)*gap[k])){
+  s.mode='clear';celebrate=1.28;sync();return
+ }
+ if(before!==weather()){notice(skies[weather()[1]]+' · 태양광 +'+local(0)+'　'+winds[weather()[2]]+' · 풍력 +'+local(1))}
+ beginTick();sync()
+}
+function passTime(dt){
+ if(pop.open)return
+ realTime+=dt
+ if(announcement&&realTime>=announcement)notice('')
+ dt*=rate
+ for(let a of state.units)for(let u of a)u.hit=Math.max(0,u.hit-dt)
+ for(let v of pops)v.age+=dt
+ pops=pops.filter(v=>v.age<v.life)
+ if(state.mode==='clear'){celebrate-=dt;if(celebrate<=0)done();return}
+ if(state.mode!=='run')return
+ let old=step;step+=dt
+ if(old<.48&&step>=.48&&shots.length)sound(830,.16,'triangle',.047,180)
+ if(step>=1){step-=1;finishTick()}
+}
+function done(){
+ const s=state,loss=s.mode==='lost',end=s.wave===5,reward=[1,1,1,3,1,0][s.wave]
+ s.mode='end';sound(loss?300:440,.47,'square',.022,loss?50:1320)
+ modal(loss?'도시 정전':end?'해오름시 방어 성공!':(s.wave+1)+'차 방어 성공',
+ loss?(end?'C 산업단지에 집중포와 발전용 연료전지 또는 풍력을 배치하고, C에 전력을 집중해 보세요.':'날씨에 맞는 분산전원을 옮기고 빠른 빌런이 있는 곳에 물대포를 배치해 보세요.'):
+ '도시 안정도 <b>'+s.life+' / 10</b>　터뜨린 빌런 <b>'+s.kills+'마리</b><br>'+(end?'데이터센터까지 충전 완료! 도시의 불빛을 지켰습니다.':'정비 예산 <b>+'+reward+'</b><br>다음 예보　'+forecast(s.wave+1)),false)
+ if(loss)option('이번 웨이브 다시 준비',()=>{state=JSON.parse(s.checkpoint);prepare()},true)
+ else if(!end)option('다음 웨이브 준비',()=>{s.wave++;s.cash+=reward;s.prio=-1;prepare()},true)
+ option('처음부터 시작',()=>fresh(),end&&!loss)
+ if(end)option('보스전 연습',()=>fresh(true))
+}
+function notice(msg){$('meter').style.visibility=msg?'hidden':'';$('notice').textContent=msg;announcement=msg?realTime+2:0}
+function modal(head,info,canClose=true){
+ pop.innerHTML='<div class="tools"><h2>'+head+'</h2>'+(canClose?'<button class="close" aria-label="닫기">×</button>':'')+'</div><p>'+info+'</p>'
+ if(canClose)pop.querySelector('button').onclick=()=>pop.close()
+ pop.oncancel=e=>{if(!canClose)e.preventDefault()}
+ if(!pop.open)pop.showModal()
+}
+function option(label,fn,active=false,disabled=false){
+ let b=document.createElement('button');b.innerHTML=label;b.className=active?'primary':'';b.disabled=disabled;b.onclick=()=>{pop.close();fn();sound()};pop.append(b)
+}
+function forecast(w){return forecasts[w].map(([t,a,b])=>(t?t+'초 뒤 ':'')+skies[a]+' · '+winds[b]).join(' → ')}
+function focusLane(i){
+ if(!['run','ready'].includes(state.mode)||pop.open)return
+ if(state.wait>0){notice(state.wait+'초 후 전력 배분을 바꿀 수 있어요');return}
+ state.prio=state.prio===i?-1:i
+ if(state.mode==='run')state.wait=3
+ notice((state.prio===-1?'균등 공급':areas[i]+' 우선 공급')+(state.mode==='run'?' · 다음 발사 주기부터 적용':''))
+ sync();sound(560,.12,'triangle',.07,990)
+}
+function assignment(j){
+ const s=state,owned=s.installed.includes(j)
+ modal(['태양광','풍력','발전용 연료전지'][j],['맑음 +4 · 흐림 +2 · 비 +1 · 밤 +0','강풍 +4 · 약풍 +1 · 무풍 +0','연료가 공급되어 날씨와 관계없이 +3'][j]+'<br>현재 출력 <b>+'+local(j)+'</b>　'+(owned?'설치 위치를 무료로 바꿀 수 있습니다.':'설치비 '+cost[j]+' · 남은 예산 '+s.cash))
+ if(s.mode!=='ready'){option('배치는 웨이브 준비 중에 가능합니다',()=>{});return}
+ for(let i=0;i<3;i++){
+  let prev=s.installed[i],blocked=(!owned&&(s.cash<cost[j]||prev>=0))
+  option(abc[i]+' '+areas[i]+'　'+(prev===j?'설치됨':prev>=0?sources[prev]+(owned?'와 교환':' 사용 중'):s.cash<cost[j]&&!owned?'예산 부족':'여기에 설치'),()=>{
+   if(owned)s.installed[s.installed.indexOf(j)]=prev;else s.cash-=cost[j]
+   s.installed[i]=j;sync();notice(areas[i]+' · '+sources[j]+' 배치 완료')
+  },false,prev===j||blocked)
+ }
+}
+function arrange(i){
+ if(state.mode!=='ready'){focusLane(i);return}
+ modal(areas[i]+' 방어포 교체','다른 구역의 방어포와 위치를 맞바꿉니다. 전투 중에는 위치가 고정됩니다.')
+ state.order.forEach((k,j)=>option(guns[k]+' · '+areas[j]+'　'+['다음 적에게도 50% 전달','이동 속도 25% 감소','한 명에게 150% 전달'][k],()=>{
+  state.order[j]=state.order[i];state.order[i]=k;sync()
+ },false,j===i))
+}
+$('guide').onclick=()=>{
+ modal('KEPCO 수비대','<b>빌런의 전력 게이지를 100% 채워 터뜨리세요.</b><br>전력탄은 자동 발사됩니다. 빌런이 도로 절반을 지나면 선두 한 마리가 전기를 빼앗아 공격이 약해집니다. 도시 안정도가 0이 되거나 데이터센터가 도착하면 패배합니다.'+
+ '<h3>준비 · 예산과 배치</h3>처음에는 태양광이 A에 설치되어 있습니다. 아래 발전 설비를 눌러 구매하거나 옮기세요. 포 이름을 눌러 위치를 교환할 수 있어요.<br>화염포는 뒤쪽에도 절반을 전달하고 물대포는 적을 늦춥니다. 집중포는 1.5배를 보냅니다.'+
+ '<h3>전투 · 구역을 누르세요</h3>구역을 탭하거나 1~3 키로 전력을 6·3·3으로 몰아주세요. 한 번 더 누르면 4·4·4로 돌아옵니다. 변경은 다음 주기부터 적용되며 3초 뒤 다시 바꿀 수 있습니다.'+
+ '<h3>이번 예보　'+forecast(state.wave)+'</h3>'+waves[state.wave].map(([k,n],i)=>abc[i]+' '+mob[k]+' ×'+n).join('　')+'<br>태양광은 맑음 4, 흐림 2, 비 1, 밤 0입니다. 풍력은 무풍 0, 약풍 1, 강풍 4입니다. 연료전지는 항상 3입니다.')
+ option('확인',()=>{},true)
+}
+$('repair').onclick=()=>{
+ const s=state
+ modal('도시 수리','현재 안정도 <b>'+s.life+' / 10</b>　남은 예산 <b>'+s.cash+'</b><br>준비 중 한 번 예산 1로 안정도를 1 회복합니다. 수리에 사용하면 설비 구매가 늦어질 수 있습니다.')
+ option(s.life===10?'안정도가 가득 찼습니다':s.fixed?'이번 정비에서 이미 수리했습니다':!s.cash?'예산 부족':'수리하기  −1',()=>{s.life++;s.fixed=true;s.cash--;sync()},true,s.life===10||s.fixed||!s.cash)
+}
+$('boss').onclick=()=>{
+ if(state.mode==='run'){showForecast();return}
+ modal('데이터센터 보스전 연습','현재 진행을 종료하고 마지막 웨이브를 바로 시작합니다. 산업단지에 연료전지와 집중포가 배치되어 있습니다. <b>30초 안에 280</b>을 채우세요.')
+ option('보스전 시작',()=>{fresh(true);start()},true)
+}
+function showForecast(){
+ modal('웨이브 '+(state.wave+1)+' / 6','<b>'+forecast(state.wave)+'</b><br>'+waves[state.wave].map(([k,n],i)=>abc[i]+' '+areas[i]+'　'+mob[k]+' × '+n+'　목표 '+capacity[k]+'　흡수 '+drain[k]).join('<br>'))
+ option('계속하기',()=>{},true)
+}
+$('pause').onclick=()=>{
+ if(pop.open||state.mode==='end')return
+ modal('일시정지','웨이브 '+(state.wave+1)+' / 6　·　'+forecast(state.wave))
+ option('계속하기',()=>{},true);option('처음부터 다시 시작',()=>fresh())
+}
+$('go').onclick=()=>{if(state.mode==='ready')start();else if(state.mode==='run'){if(state.prio<0)notice('원하는 구역을 눌러 전력을 집중하세요');else focusLane(state.prio)}}
+$('speed').onclick=()=>{rate=3-rate;$('speed').innerText=rate+'×'}
+$('sound').onclick=()=>{wake();soundOn=!soundOn;sync();sound()}
+window.addEventListener('keydown',e=>{
+ if(e.repeat||pop.open||e.altKey||e.ctrlKey||e.metaKey)return
+ if('123'.includes(e.key))focusLane(+e.key-1)
+ if(e.code==='Space'){e.preventDefault();wake();if(state.mode==='ready')start();else $('pause').click()}
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.mode==='run'&&!pop.open)$('pause').click()})
+function icon(d,f='currentColor'){return '<svg viewBox="0 0 24 24" fill="'+f+'"><path d="'+d+'"/></svg>'}
+const bolt=icon('M10 1H20L13 10H21L6 24L9 14H3Z','#ffde49')
+const weatherIcons=[icon('M10 0H14V4H10ZM10 20H14V24H10ZM0 10H4V14H0ZM20 10H24V14H20ZM3 3H6V6H3ZM18 18H21V21H18ZM3 18H6V21H3ZM18 3H21V6H18ZM9 6H15V8H18V16H15V18H9V16H6V8H9Z','#ffe052'),icon('M1 10H5V6H8V4H16V7H19V11H23V18H1Z'),icon('M1 9H5V5H8V3H16V6H19V10H23V14H1ZM5 16H8V22H5ZM12 17H15V23H12ZM19 16H22V21H19Z','#90d9ff'),icon('M13 1H8V3H5V6H3V17H6V20H9V22H18V20H21V16H15V13H12V10H10V4H13Z','#ffe484')]
+$('pause').innerHTML=icon('M5 3H10V21H5ZM14 3H19V21H14Z')
+for(let i=0;i<3;i++){
+ let l=document.createElement('div');l.className='lane';l.style.top=(26+i*24)+'%';l.onclick=()=>focusLane(i)
+ l.innerHTML='<button class="use" id="u'+i+'" title="전력 우선 공급"></button><button class="gun" id="g'+i+'"></button>'
+ $('lanes').append(l);$('g'+i).onclick=e=>{e.stopPropagation();arrange(i)}
+ $('s'+i).onclick=()=>assignment(i)
+}
+function sync(){
+ let m=$('meter'),boss=state.units[2][0]
+ m.hidden=state.wave!==5
+ if(!m.hidden)m.innerHTML='데이터센터 <b>'+ (boss?boss.q:state.life?280:0)+' / 280</b>'
+ let s=state,[,sky,wind]=weather(),ready=s.mode==='ready'
+ $('sound').innerHTML=icon('M2 9H7L13 3V21L7 15H2Z'+(soundOn?'M15 8Q20 12 15 16V13Q16 12 15 11ZM17 4Q28 12 17 20L16 18Q24 12 16 6Z':'M16 8L19 11L22 8L24 10L21 13L24 16L22 18L19 15L16 18L14 16L17 13L14 10Z'))
+ $('hud').innerHTML='<div class="stat">'+icon('M1 5H4V3H10V6H14V3H20V5H23V12H20V15H17V18H14V21H10V18H7V15H4V12H1Z','#ff5463')+'<b>'+s.life+'</b><small>/ 10</small></div><div class="stat">웨이브 <b>'+(s.wave+1)+'</b><small>/ 6</small></div><div class="stat">'+icon('M6 2H18V5H21V8H23V17H20V20H17V22H7V20H4V17H1V8H3V5H6Z','#ffbf24').replace('</svg>','<path fill="#fff594" d="M6 6H17V9H9V17H6Z"/><path fill="#bc7010" d="M12 9H16V17H12Z"/></svg>')+'<b>'+s.cash+'</b></div><div class="stat right">'+weatherIcons[sky]+skies[sky]+' <em>태양광 +'+local(0)+'</em></div><div class="stat">'+icon('M1 8H12Q16 4 10 4V1Q20 1 16 9L14 11H1ZM3 13H18Q22 10 18 8V5Q26 6 23 13L20 16H3ZM6 18H14L16 20V23H13V21H6Z','#9fefff')+winds[wind]+'</div>'
+ for(let i=0;i<3;i++){
+  let u=$('u'+i),j=s.installed[i],where=s.installed.indexOf(i),button=$('s'+i)
+  u.classList.toggle('active',s.prio===i)
+  u.innerHTML='<span><b>'+abc[i]+'</b>'+areas[i]+'</span><strong>'+bolt+power(i)+' <small>'+(leak(i)?'흡수 −'+leak(i):j<0?'중앙':sources[j]+' +'+local(j))+'</small></strong>'
+  $('g'+i).textContent=guns[s.order[i]]+(ready?' ⇄':'')
+  button.classList.toggle('on',where>=0)
+  button.innerHTML=artwork[i]+'<div><strong>'+sources[i]+'</strong><span>'+(where>=0?abc[where]+' 배치 · +'+local(i):'비용 '+cost[i]+' · +'+local(i))+'</span></div>'
+ }
+ $('go').classList.toggle('run',!ready)
+ $('go').innerHTML=ready?icon('M4 2L22 12L4 22Z')+'웨이브 시작':s.mode==='clear'?'방어 성공!':s.wait>0?s.wait+'초 후 전환':s.prio<0?'균등 공급 중':'균등 공급 복귀'
+ $('repair').disabled=!ready;$('repair').style.display=ready?'':'none'
+ $('boss').textContent=ready?'보스전 연습':'웨이브 정보'
+ $('tip').innerHTML=ready?(s.wave===0?'<b>전력탄으로 빌런의 게이지를 채워 터뜨리세요!</b>　6초 뒤 흐림 · 11초 뒤 비':'<b>'+forecast(s.wave)+'</b>　'+waves[s.wave].map(([k,n],i)=>abc[i]+' '+mob[k]+' ×'+n).join('　')):'<b>'+[0,1,2].map(i=>abc[i]+' '+base(i)).join('　')+'</b>　구역을 눌러 전력을 집중하세요.'+(s.wave===5&&s.t<9?'　'+(9-s.t)+'초 뒤 강풍':'')
+}
+const r=Math.round,ink='#0a162e',light='#fcffff',gold='#ffdc38',skyblue='#76dcff',gunColors=[['#ff6236','#af292c','#ffbc49','#ffed76'],['#247deb','#263e9b','#48dafa','#a5fbff'],['#8a51ef','#4c2988','#d49cff','#f4c6ff']]
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(r(x),r(y),r(w),r(h))}
+function pad(x,y,w,h,c,b=1){rect(x+b,y,w-2*b,h,c);rect(x,y+b,w,h-2*b,c)}
+function line(x,y,x2,y2,c,w=1){let n=Math.max(1,Math.abs(x-x2),Math.abs(y-y2));for(let j=0;j<=n;j++)rect(x+(x2-x)*j/n,y+(y2-y)*j/n,w,w,c)}
+function ball(x,y,r,c){for(let j=-r;j<=r;j++){let a=Math.floor(Math.sqrt(r*r-j*j));rect(x-a,y+j,a*2+1,1,c)}}
+function glow(x,y,size,c){
+ let grad=ctx.createRadialGradient(x,y,0,x,y,size);grad.addColorStop(0,c);grad.addColorStop(1,c.slice(0,7)+'00');rect(x-size,y-size,size*2,size*2,grad)
+}
+function word(str,x,y,col=light,size=7){ctx.font='bold '+size+'px monospace';ctx.textAlign='center';ctx.fillStyle=ink;ctx.fillText(str,r(x)+1,r(y)+1);ctx.fillStyle=col;ctx.fillText(str,r(x),r(y))}
+function random(i){let v=Math.sin(247*i+39)*83745;return v-Math.floor(v)}
+function world(){
+ const [,w,b]=weather(),night=w===3,t=realTime,wet=w===2
+ let grad=ctx.createLinearGradient(0,0,0,66);grad.addColorStop(0,['#349ded','#75aacb','#3c6795','#0e1644'][w]);grad.addColorStop(1,['#b4faff','#dbe9fa','#98b6d1','#7565be'][w]);rect(0,0,W,70,grad)
+ if(night)for(let i=0;i<55;i++)rect(random(i)*W,random(100+i)*49,1,1,i%3===0?'#c4e7ff':'#839acf')
+ if(!wet){glow(W*.54,24,29,night?'#fcffff88':'#fffac5');ball(W*.54,24,10,night?'#fff2bd':'#fffedf');if(night)ball(W*.54+4,21,8,'#34366a')}
+ for(let j=0;j<14;j++){
+ let x=(random(j+58)*(W+120)+t*[.7,2.5,6][b])%(W+120)-65,y=6+random(j+87)*29
+ ctx.globalAlpha=night?.18:w===0?.92:.68
+ for(let q=0;q<5;q++){let a=random(4*q+j)*9+3;pad(x+q*8,y-a,18,a+4,wet?'#89a2c8':'#def4ff',2);pad(x+q*8,y-a,17,a+1,wet?'#afc3d9':light,2)}
+ ctx.globalAlpha=1
+ }
+ for(let x=0;x<W;x+=3){
+ let y=44+5*Math.sin(x/34)+3*Math.cos(x/13)+random(x)*2
+ rect(x,y,3,21,night?'#414481':'#70b5ca');rect(x,y+4,3,18,night?'#343974':'#559cb9')
+ }
+ for(let j=0;j<W/9;j++){
+ let x=j*10,h=r(7+random(j+19)*23),y=60-h,bright=j%3===1,c=night?'#283561':bright?'#8cc9e4':'#5284ad'
+ rect(x+1,y-2,5,3,c);rect(x,y,10,h,c);rect(x+7,y,4,h,night?'#161f48':'#38628d');rect(x,y,10,1,night?'#7986bd':'#bef1ff')
+ if(j%5===0){rect(x+2,y-6,1,4,ink);rect(x+2,y-7,1,1,'#ff6660')}
+ for(let k=0;k<h-3;k+=4)rect(x+1,y+2+k,bright?5:3,2,night&&random(k+j)>.4?'#ffcc69':bright?'#3a74a1':'#99d9ef')
+ }
+ for(let i of [.17,.7,.79]){
+ let x=r(W*i),y=i===.7?31:39
+ rect(x-1,y,3,59-y,'#5c83a9');rect(x-1,y,2,59-y,'#fff')
+ for(let q=0;q<3;q++){let angle=t*[0,1.15,3.6][b]+q*2.094+i*8
+ line(x,y,x+Math.cos(angle)*16,y+Math.sin(angle)*16,light);line(x,y,x+Math.cos(angle)*9,y+Math.sin(angle)*9,light,2)}
+ ball(x,y,2,'#d2f1ff')
+ }
+ for(let f of [.31,.89]){
+ let x=r(W*f)
+ for(let i of [-1,1]){line(x,23,x+i*9,59,'#365774');for(let j=0;j<4;j++)line(x+i*(1+j*2),28+j*8,x-i*(3+j*2),36+j*8,'#365774')}
+ for(let j=0;j<2;j++){let y=29+7*j;rect(x-10,y,21,1,'#27476d');rect(x-7,y-1,15,1,'#27476d')
+  for(let k=-10;k<68;k++){let a=(k+10)/78;rect(x+k,y+Math.sin(a*Math.PI)*6,1,1,'#365478')}}
+ }
+ for(let j=0;j<W;j+=6){let y=51+random(j)*5;pad(j-2,y,11,10,night?'#19405c':'#188073',2);pad(j-2,y,8,6,night?'#267368':'#43ba68',2);rect(j,y,4,2,night?'#439c84':'#9ceb62')}
+ fence(57)
+ for(let i=0;i<3;i++)road(i)
+ if(wet){rect(0,0,W,240,'#132e5226');for(let a=0;a<105;a++){let x=(random(a)*W-t*40%W+W)%W,y=(random(a+77)*240+t*110)%240;line(x,y,x-1,y+4,'#c0e1ff91')}}
+ if(night)rect(0,60,W,180,'#080d352e')
+}
+function fence(y){
+ rect(0,y,W,7,'#223752');rect(0,y+1,W,2,'#688498');rect(0,y+1,W,1,'#c4e1e9');rect(0,y+5,W,1,'#6591a8')
+ for(let x=4;x<W;x+=18){rect(x,y,2,6,'#3d5573');rect(x+1,y,1,4,'#a8c4ce');rect(x+5,y+3,6,1,'#ffcf47')}
+}
+const track=i=>91+i*58
+const muzzle=()=>W-(compact?38:65),startX=i=>(compact?81:119)+[0,compact?18:50,compact?5:13][i]
+function road(i){
+ let y=track(i)-27,x0=startX(i),mid=r((x0+muzzle())/2)
+ rect(0,y,W,56,'#24314c');rect(0,y+2,W,49,'#394d68');rect(0,y+6,W,40,'#415573');rect(0,y+18,W,26,'#475c78')
+ for(let x=0;x<W;x+=32){
+  rect(x,y+4,31,1,'#88a1b3');rect(x,y+47,31,1,'#8295a9');rect(x+5,y+31,13,2,'#657a93')
+  rect(x,y+1,25,1,'#4e6382');rect(x+16,y+49,10,1,'#f1b856')
+  for(let j=0;j<6;j++){let n=x+j*13+i*19;rect(x+random(n)*30,y+5+random(n+4)*40,1+n%4,1,j%2?'#26355644':'#b3cae123')}
+ }
+ for(let h of [-1,1])for(let j=0;j<2;j++){
+  let x=mid+h*W*.177+j*5
+  line(x,y+26,x+4,y+31,'#a0b2bf80',2);line(x+4,y+31,x,y+36,'#a0b2bf80',2)
+ }
+ let cl=leak(i)?'#ff6374':'#7cf3ed'
+ for(let j=0;j<6;j++)rect(mid,y+5+j*7,1,4,cl+'66')
+ pad(mid-6,y+26,13,13,'#243a58',3);pad(mid-5,y+27,11,11,cl,3);pad(mid-4,y+28,9,9,'#293a58',3);rect(mid-2,y+30,1,3,cl);rect(mid+2,y+30,1,3,cl);rect(mid-1,y+34,3,1,cl)
+ if(state.prio===i){rect(0,y+2,W,48,'#ffd96514');rect(0,y,W,1,gold);rect(0,y+51,W,1,gold)}
+ if(i<2)fence(y+52)
+ else rect(0,y+52,W,8,'#1b2945')
+}
+function cannon(i){
+ let k=state.order[i],x=muzzle()+17,y=track(i)+1,[a,b,c,d]=gunColors[k],kick=shots.some(v=>v.i===i)?Math.max(0,1-Math.abs(step-.51)*8):0
+ ctx.save();ctx.translate(x,y)
+ pad(-23,10,44,10,'#18253eaa',4);pad(-18,5,35,13,ink,3);pad(-16,6,31,8,'#70859e',2)
+ rect(-15,10,29,5,'#34405b');for(let h=-13;h<14;h+=6)rect(h,11,3,3,c)
+ pad(-12,-13,26,24,ink,5);pad(-10,-11,22,19,b,4);pad(-9,-11,19,15,a,3);rect(-6,-11,14,3,c);rect(-3,-10,8,1,light)
+ ctx.save();ctx.translate(r(kick*3),0)
+ for(let j of (k===0?[-6,1]:[-3])){
+  pad(-22,j-4,21,9,ink);rect(-20,j-2,19,5,'#95acc3');rect(-20,j-2,15,2,light);rect(-20,j+1,19,2,'#4c6787')
+  pad(-23,j-5,8,11,ink);rect(-21,j-3,4,7,a);rect(-21,j-3,4,2,d);rect(-23,j-2,2,5,c)
+ }
+ if(k===2){rect(-16,-10,13,2,c);rect(-16,2,13,2,c);rect(-15,-10,7,1,light)}
+ ctx.restore()
+ pad(-7,-8,18,16,ink,3);pad(-5,-6,14,12,b,2);pad(-5,-6,14,9,a,2);rect(-3,-6,10,1,c)
+ if(k===0){rect(1,-4,2,5,gold);rect(-1,-1,6,4,gold);rect(1,1,2,2,light)}
+ if(k===1){rect(1,-5,2,3,light);pad(-1,-3,6,6,skyblue);rect(0,-2,2,3,light)}
+ if(k===2){for(let j=0;j<3;j++)ball(2+3*Math.sin(j*2.09),-1+3*Math.cos(j*2.09),1,light);rect(1,-2,2,2,gold)}
+ glow(-22,-3,7+kick*7,d+'a0');if(kick>.5)ball(-23,-3,3,light)
+ ctx.restore()
+}
+function monster(u){
+ const {k,lane:i}=u,x=pos(u),y=track(i)+15,z=realTime*(state.mode==='ready'?6:rate*[10,6,15,5][k])+u.seed,j=r(Math.sin(z)*3),bob=r(Math.abs(Math.sin(z))*2),big=k===3
+ ctx.save();ctx.translate(x,y)
+ pad(big?-18:-12,-2,big?38:26,5,'#17213999',2)
+ for(let a of [-1,1]){
+  let foot=a*(big?7:5)+a*j,base=Math.min(0,r(a*Math.cos(z)*3))
+  line(a*4,-9-bob,foot-2,base-5,ink,4);pad(foot-3,base-5,9,6,ink);rect(foot-1,base-4,6,2,'#69839f');rect(foot,base-4,4,1,'#d5e8ed')
+ }
+ ctx.translate(0,-14-bob)
+ if(u.q/capacity[k]>.78)glow(0,0,22,'#ffcc5099')
+ for(let h of [-1,1]){
+  let ax=h*(big?19:k===2?14:11),ay=2+h*j
+  line(h*7,0,ax,ay,ink,3);pad(ax-2,ay-1,7,7,ink);rect(ax,ay+1,3,3,'#8295ae')
+ }
+ if(k===0){
+  glow(0,-3,16,'#ffb61788');pad(-5,3,11,7,ink);rect(-3,5,7,1,'#afc5d7');rect(-3,7,7,1,'#afc5d7')
+  ball(0,-3,10,ink);ball(0,-3,8,'#ff990b');ball(0,-5,7,gold);rect(-5,-10,6,2,'#fff494');rect(-6,-8,2,3,light)
+ }else if(k===1){
+  pad(-10,-15,20,25,ink,2);rect(-8,-13,16,21,'#568dc3');rect(-8,-13,14,20,'#c2edff');rect(-8,-13,14,2,light);rect(-8,-1,16,2,ink)
+  pad(-7,-10,15,8,'#204068');rect(-6,2,11,4,'#487ebc');rect(-4,3,2,3,gold);rect(1,3,2,3,'#ff6b72')
+  rect(-12,-2,6,11,ink);rect(-10,0,3,7,light);rect(7,-1,6,11,ink);rect(9,1,3,7,'#d5f8ff')
+ }else if(k===2){
+  pad(-14,-10,28,18,ink,3);pad(-12,-8,24,14,'#a28cff',2);rect(-11,-8,21,2,'#eceafe');pad(-9,-6,18,8,'#3b277a');rect(-9,3,19,2,ink)
+  for(let v=-1;v<=1;v++)line(v*5,6,v*5-2,9,skyblue)
+  for(let v=0;v<3;v++)rect(-21-v*2,4-v*4,5+v*2,1,'#a5eafd')
+ }else{
+  pad(-19,-18,38,29,ink,2);rect(-17,-16,34,25,'#344365')
+  for(let h of [-1,1]){
+   rect(h*13-4,-14,9,23,'#151936')
+   for(let n=0;n<5;n++){rect(h*13-3,-13+n*4,7,3,'#526391');rect(h*13-3,-12+n*4,3,1,'#111832');rect(h*13+2,-12+n*4,1,1,(n+r(realTime*4))%3?skyblue:'#ff464a')}
+  }
+  pad(-10,-14,20,22,ink,2);rect(-7,-12,14,6,'#3c193f');rect(-6,-11,12,2,'#ff4363')
+  for(let n=0;n<4;n++)rect(-6+n*4,5,2,2,n%2?gold:skyblue)
+  for(let n=-1;n<2;n++)rect(5*n-1,-20,3,5,'#ff4762')
+ }
+ let ey=[-5,-8,-5,-5][k],ec=[ink,'#eaffff',light,'#ff435d'][k]
+ for(let h of [-1,1]){rect(h*4-1,ey,4,2,ec);rect(h*2-1,ey+1,3,2,ec)}
+ if(k===3||k===0){rect(-3,ey+5,8,2,k===0?ink:light);rect(0,ey+5,1,2,k===0?gold:ink)}
+ if(u.hit>0)glow(0,-3,16,'#ffffffc9')
+ ctx.restore()
+ let yy=track(i)-23,ww=big?44:28
+ pad(x-ww/2-1,yy-1,ww+2,6,ink);rect(x-ww/2,yy,ww,4,'#26314c');rect(x-ww/2,yy,r(ww*u.q/capacity[k]),4,u.q/capacity[k]>.78?gold:'#35f8da')
+ 
+ if(u.hit>0&&u.q<capacity[k])word('+'+u.last,x+14,yy+13,gold)
+}
+function pos(u){return r(startX(u.lane)+(muzzle()-startX(u.lane))*Math.min(1,u.pos+u.move*step))}
+function burst(u){
+ let big=u.k===3
+ pops.push({age:0,life:big?1.25:.82,x:pos({...u,move:0}),unit:{...u,move:0},y:track(u.lane),big,k:u.k})
+}
+function effects(){
+ if(step>=.48)for(let {u,k,i} of shots){
+  let v=(step-.48)/.52,x=muzzle()-6+(pos(u)-muzzle()+6)*v,y=track(i)-2-Math.sin(v*Math.PI)*(u===state.units[i][0]?1:11),col=gunColors[k][2]
+  glow(x,y,12,col+'d0');for(let j=0;j<6;j++){let xm=x+j*4
+   line(xm,y+Math.sin(j*2+realTime*36)*2,xm+4,y+Math.sin((j+1)*2+realTime*36)*2,j<3?light:col)}
+  ball(x,y,4,col);ball(x,y,2,light);rect(x-5,y,11,1,light)
+ }
+ for(let a of pops){
+  if(a.age<.14){monster(a.unit);continue}
+  let v=(a.age-.14)/(a.life-.14),R=a.big?43:23,x=a.x,y=a.y
+  ctx.globalAlpha=Math.min(1,(1-v)*2.4)
+  if(v<.32){glow(x,y,2*R,'#fff391');ball(x,y,r(Math.sin(v*9.8)*R*.8),light)}
+  for(let j=0;j<(a.big?52:27);j++){
+   let f=j*2.399,L=(.5+random(j)*.83)*R*Math.sqrt(v),dx=Math.sin(f)*L,dy=Math.cos(f)*L
+   let col=[light,'#ff802c',gold,'#5df8ff'][j%4];rect(x+dx,y+dy+v*v*7,1+r(4*(1-v)),1+r(4*(1-v)),col)
+   if(j%3===0&&v<.55)line(x+dx*.55,y+dy*.55,x+dx*1.25,y+dy*1.25,light)
+  }
+  if(v>.10)word('100%!',Math.min(W-40,x),y-v*19,gold,a.big?13:10)
+  ctx.globalAlpha=1
+ }
+}
+function draw(){
+ compact=matchMedia('(max-aspect-ratio:1/1)').matches;W=compact?284:480;if(cv.width!==W)cv.width=W
+ world();for(let i=0;i<3;i++){
+  cannon(i);let units=state.units[i]
+  if(leak(i)){let x=(startX(i)+muzzle())/2,y=track(i)+5;line(x,y,pos(units[0]),y,'#ff5e64',1)}
+  for(let u of units.slice().reverse())monster(u)
+ }
+ effects()
+}
+function frame(t){passTime(Math.min(.09,(t-prev)/1000));prev=t;draw();requestAnimationFrame(frame)}
+fresh();draw();requestAnimationFrame(frame)
+</script></body></html>
